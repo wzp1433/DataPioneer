@@ -6,7 +6,7 @@
 
 ## 效果预览
 
-![DataPioneer 数据先锋大屏](public/screenshot.png)
+![DataPioneer 数据先锋大屏](https://raw.githubusercontent.com/wzp1433/DataPioneer/master/public/screenshot.png)
 
 ## 技术栈
 
