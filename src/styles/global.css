@@ -1,0 +1,377 @@
+@import './variables.css';
+
+/* ==================== Reset ==================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== Screen Container ==================== */
+.screen-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.screen-content {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: left top;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(167, 139, 250, 0.04) 0%, transparent 50%),
+    var(--bg-primary);
+}
+
+/* ==================== Dashboard Layout ==================== */
+.dashboard {
+  width: 1920px;
+  height: 1080px;
+  padding: 0 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+/* ==================== Header ==================== */
+.dashboard__header {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  position: relative;
+}
+
+.dashboard__header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0.4;
+}
+
+.dashboard__title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.dashboard__title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(180deg, #e0f0ff 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dashboard__subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* ==================== Date Picker ==================== */
+.date-picker {
+  display: flex;
+  gap: 2px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 6px;
+  padding: 3px;
+}
+
+.date-picker__btn {
+  padding: 6px 20px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.date-picker__btn:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.05);
+}
+
+.date-picker__btn.is-active {
+  background: var(--accent-cyan);
+  color: #000;
+  font-weight: 600;
+  box-shadow: var(--glow-cyan);
+}
+
+/* ==================== Clock ==================== */
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.clock__date {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.clock__time {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+}
+
+/* ==================== KPI Row ==================== */
+.dashboard__kpi-row {
+  display: flex;
+  gap: var(--gap-md);
+  height: 110px;
+}
+
+.kpi-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.kpi-card:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--glow-cyan);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+}
+
+.kpi-card__icon {
+  font-size: 32px;
+  opacity: 0.7;
+}
+
+.kpi-card__title {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.kpi-card__value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+
+.kpi-card__change {
+  font-size: 12px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-card__change.is-up { color: var(--accent-green); }
+.kpi-card__change.is-down { color: var(--accent-red); }
+
+.kpi-card__arrow {
+  font-size: 10px;
+}
+
+/* ==================== Dashboard Grid ==================== */
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1.5fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap-md);
+  flex: 1;
+  min-height: 0;
+}
+
+.dashboard__grid-item--trend { grid-row: 1; grid-column: 1; }
+.dashboard__grid-item--map { grid-row: 1; grid-column: 2; }
+.dashboard__grid-item--category { grid-row: 1; grid-column: 3; }
+.dashboard__grid-item--region { grid-row: 2; grid-column: 1; }
+.dashboard__grid-item--radar { grid-row: 2; grid-column: 2; }
+.dashboard__grid-item--toplist { grid-row: 2; grid-column: 3; }
+
+.dashboard__grid-item {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ==================== Bottom Section ==================== */
+.dashboard__bottom {
+  height: 90px;
+  flex-shrink: 0;
+}
+
+/* ==================== Chart Panel ==================== */
+.chart-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chart-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  flex-shrink: 0;
+}
+
+.chart-panel__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  position: relative;
+  padding-left: 12px;
+}
+
+.chart-panel__title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 14px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+}
+
+.chart-panel__loading {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.chart-panel__body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ==================== Realtime Stats ==================== */
+.realtime-stats {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  height: 100%;
+  align-items: center;
+}
+
+.realtime-stats__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.realtime-stats__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.realtime-stats__bar {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.realtime-stats__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  transition: width 0.6s ease;
+  box-shadow: var(--glow-cyan);
+}
+
+/* ==================== Error ==================== */
+.dashboard__error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  color: var(--accent-red);
+  font-size: 13px;
+}
+
+.dashboard__error button {
+  padding: 4px 14px;
+  border: 1px solid var(--accent-red);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent-red);
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.dashboard__error button:hover {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+}
