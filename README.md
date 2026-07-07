@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# DataPioneer 数据先锋大屏
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Currently, two official plugins are available:
+帮助大家从 0 到 1 学习如何自己动手制作数据可视化大屏。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 效果预览
 
-## React Compiler
+![DataPioneer 数据先锋大屏](public/screenshot.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 技术栈
 
-## Expanding the Oxlint configuration
+| 技术 | 说明 |
+|------|------|
+| React 18 + TypeScript | 核心框架 |
+| Vite | 构建工具 |
+| ECharts 5 | 图表可视化 |
+| Zustand | 状态管理 |
+| CSS Grid + transform:scale() | 大屏布局与自适应 |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 快速启动
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # 生产构建
+npm run test       # 运行测试
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 项目结构
+
+```
+src/
+├── adapters/      # Mock/API 一键切换 (VITE_DATA_SOURCE=mock|api)
+├── services/      # 业务逻辑层
+├── stores/        # Zustand 状态管理
+├── hooks/         # 自定义 Hooks
+├── components/    # 通用 UI 组件
+├── charts/        # ECharts 图表组件
+├── layouts/       # 大屏布局
+├── pages/         # 大屏页面
+├── types/         # TypeScript 类型
+└── utils/         # Logger + 屏幕适配 + 格式化
+```
+
+## 核心特性
+
+- **数据切换**: `.env` 中 `VITE_DATA_SOURCE=mock|api`，零代码侵入
+- **时间联动**: 今日/本周/本月/本年切换，所有图表 + KPI 联动刷新
+- **屏幕适配**: 1920×1080 设计稿，`transform: scale()` 等比缩放
+- **暗色主题**: 深蓝黑底色 + 青色/紫色渐变
+
+## 开源协议
+
+MIT License
